@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ludo + Chat (Multiplayer)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">🎲</div>
+        <div>
+          <h1>Ludo Arena</h1>
+          <p class="muted">Multiplayer Ludo + real-time chat</p>
+        </div>
+      </div>
+      <div class="status" id="statusPill">Disconnected</div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Room</h2>
+        <div class="row">
+          <input id="name" placeholder="Your name" />
+          <input id="roomId" placeholder="Room ID (e.g. team8)" />
+        </div>
+        <div class="row">
+          <button id="createRoom">Create</button>
+          <button class="secondary" id="joinRoom">Join</button>
+          <button class="ghost" id="startGame" disabled>Start Game</button>
+        </div>
+        <div class="divider"></div>
+        <div class="roomMeta">
+          <div><span class="muted">Current room:</span> <b id="roomLabel">—</b></div>
+          <div><span class="muted">You:</span> <b id="youLabel">—</b></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Game</h2>
+        <div class="gameTop">
+          <div class="turn" id="turnText">Join a room to begin.</div>
+          <div class="actions">
+            <button id="rollBtn" disabled>Roll</button>
+          </div>
+        </div>
+
+        <div class="boardWrap">
+          <div class="board" id="board"></div>
+          <div class="panel">
+            <div class="dice">
+              <div class="muted">Last roll</div>
+              <div class="diceNum" id="diceNum">—</div>
+            </div>
+            <div class="tokens">
+              <div class="muted">Your tokens</div>
+              <div id="tokenBtns" class="tokenBtns"></div>
+            </div>
+            <div class="hint muted" id="hint">Roll to get legal moves.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card chatCard">
+        <h2>Chat</h2>
+        <div class="chatLog" id="chatLog"></div>
+        <div class="chatBox">
+          <input id="chatInput" placeholder="Type a message…" />
+          <button id="sendChat">Send</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer muted">
+      MVP build: rooms • chat • dice/move • turn-based
+    </footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
+
